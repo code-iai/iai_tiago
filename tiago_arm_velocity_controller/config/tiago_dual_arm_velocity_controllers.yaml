@@ -1,0 +1,80 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    arm_left_velocity_controller:
+      type: tiago_velocity_controller_ns/TiagoVelocityController
+
+    arm_right_velocity_controller:
+      type: tiago_velocity_controller_ns/TiagoVelocityController
+
+    torso_velocity_controller:
+      type: tiago_velocity_controller_ns/TiagoVelocityController
+
+    head_velocity_controller:
+      type: tiago_velocity_controller_ns/TiagoVelocityController
+
+arm_left_velocity_controller:
+  ros__parameters:
+    joints:
+      - arm_left_1_joint
+      - arm_left_2_joint
+      - arm_left_3_joint
+      - arm_left_4_joint
+      - arm_left_5_joint
+      - arm_left_6_joint
+      - arm_left_7_joint
+
+    feedforward_gains: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+
+    p_gains: [0.04, 0.03, 0.04, 0.03, 0.05, 0.07, 0.07]
+    i_gains: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    d_gains: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+    cmd_timeout_seconds: 0.25
+    velocity_filter_alpha: 0.95
+
+arm_right_velocity_controller:
+  ros__parameters:
+    joints:
+      - arm_right_1_joint
+      - arm_right_2_joint
+      - arm_right_3_joint
+      - arm_right_4_joint
+      - arm_right_5_joint
+      - arm_right_6_joint
+      - arm_right_7_joint
+
+    feedforward_gains: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+
+    p_gains: [0.04, 0.03, 0.04, 0.03, 0.05, 0.07, 0.07]
+    i_gains: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    d_gains: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+    cmd_timeout_seconds: 0.25
+    velocity_filter_alpha: 0.95
+
+torso_velocity_controller:
+  ros__parameters:
+    joints:
+      - torso_lift_joint
+
+    feedforward_gains: [1.0]
+    p_gains: [0.05]
+    i_gains: [0.0]
+    d_gains: [0.0]
+    cmd_timeout_seconds: 0.25
+    velocity_filter_alpha: 0.95
+
+head_velocity_controller:
+  ros__parameters:
+    joints:
+      - head_1_joint
+      - head_2_joint
+
+    feedforward_gains: [1.0, 1.0]
+    p_gains: [0.05, 0.05]
+    i_gains: [0.0, 0.0]
+    d_gains: [0.0, 0.0]
+    cmd_timeout_seconds: 0.25
+    velocity_filter_alpha: 0.95

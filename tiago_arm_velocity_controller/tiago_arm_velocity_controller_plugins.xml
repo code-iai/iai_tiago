@@ -1,0 +1,7 @@
+<library path="tiago_arm_velocity_controller">
+  <class name="tiago_velocity_controller_ns/TiagoVelocityController"
+         type="tiago_velocity_controller_ns::TiagoVelocityController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>TIAGo velocity-to-position controller.</description>
+  </class>
+</library>
