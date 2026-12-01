@@ -2,9 +2,7 @@
 
 set -Eeuo pipefail
 
-# ==========================================================
 # TIAGo Dual Arm, Torso & Head Velocity Controller Setup
-# ==========================================================
 
 CONTROLLER_MANAGER="/controller_manager"
 
@@ -33,9 +31,7 @@ PARAMS_FILE="/home/pal/deployed_ws/src/tiago_arm_velocity_controller/config/tiag
 MAX_RETRIES=5
 RETRY_INTERVAL=1
 
-# ==========================================================
 # Logging
-# ==========================================================
 
 log() {
     echo
@@ -48,9 +44,7 @@ error() {
     exit 1
 }
 
-# ==========================================================
 # Get controller state
-# ==========================================================
 
 get_controller_state() {
 
@@ -108,9 +102,7 @@ get_controller_state() {
     fi
 }
 
-# ==========================================================
 # Wait for expected controller state
-# ==========================================================
 
 wait_for_state() {
 
@@ -135,9 +127,7 @@ wait_for_state() {
     error "$controller did not reach '$expected_state'. Last state: $state"
 }
 
-# ==========================================================
 # Check configuration and controller manager
-# ==========================================================
 
 check_configuration() {
 
@@ -162,9 +152,7 @@ check_controller_manager() {
     echo "Controller manager is available."
 }
 
-# ==========================================================
 # Handle position controllers
-# ==========================================================
 
 handle_position_controller() {
 
@@ -215,9 +203,7 @@ handle_position_controller() {
     esac
 }
 
-# ==========================================================
 # Configure velocity controller
-# ==========================================================
 
 configure_velocity_controller() {
 
@@ -232,9 +218,7 @@ configure_velocity_controller() {
     echo "Controller type configured."
 }
 
-# ==========================================================
 # Load velocity controller
-# ==========================================================
 
 load_velocity_controller() {
 
@@ -299,9 +283,7 @@ load_velocity_controller() {
     esac
 }
 
-# ==========================================================
 # Check gravity compensation controllers
-# ==========================================================
 
 check_gravity_controllers() {
 
@@ -327,9 +309,7 @@ check_gravity_controllers() {
     done
 }
 
-# ==========================================================
 # Activate all velocity controllers after confirmation
-# ==========================================================
 
 optional_activation() {
 
@@ -447,9 +427,7 @@ optional_activation() {
     esac
 }
 
-# ==========================================================
 # Final verification
-# ==========================================================
 
 final_verification() {
 
@@ -487,9 +465,7 @@ final_verification() {
     echo "Controller setup completed successfully."
 }
 
-# ==========================================================
 # Main
-# ==========================================================
 
 main() {
 
@@ -505,22 +481,22 @@ main() {
 
     ros2 control list_controllers -c "$CONTROLLER_MANAGER"
 
-    # Step 1: Deactivate trajectory controllers for arms, torso, and head.
+    # Deactivate trajectory controllers for arms, torso, and head.
     handle_position_controller "$LEFT_POSITION_CONTROLLER"
     handle_position_controller "$RIGHT_POSITION_CONTROLLER"
     handle_position_controller "$TORSO_POSITION_CONTROLLER"
     handle_position_controller "$HEAD_POSITION_CONTROLLER"
 
-    # Step 2: Load all four velocity controllers.
+    # Load all four velocity controllers.
     load_velocity_controller "$LEFT_VELOCITY_CONTROLLER"
     load_velocity_controller "$RIGHT_VELOCITY_CONTROLLER"
     load_velocity_controller "$TORSO_VELOCITY_CONTROLLER"
     load_velocity_controller "$HEAD_VELOCITY_CONTROLLER"
 
-    # Step 3: Ask before activating all velocity controllers.
+    # Ask before activating all velocity controllers.
     optional_activation
 
-    # Step 4: Final verification.
+    # Final verification.
     final_verification
 
     echo
