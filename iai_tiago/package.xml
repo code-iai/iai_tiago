@@ -12,6 +12,7 @@
   <exec_depend>iai_tiago_bringup</exec_depend>
   <exec_depend>iai_tiago_tools</exec_depend>
   <exec_depend>tiago_arm_velocity_controller</exec_depend>
+  <exec_depend>iai_tiago_description</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

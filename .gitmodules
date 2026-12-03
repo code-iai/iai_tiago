@@ -1,0 +1,4 @@
+[submodule "iai_tiago_description"]
+	path = iai_tiago_description
+	url = https://github.com/code-iai/iai_tiago_description.git
+	branch = ros2-main
