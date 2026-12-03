@@ -50,9 +50,9 @@ install(
   DESTINATION share/${PROJECT_NAME}
 )
 
-# Install configuration and launch directories if they exist
+# Install configuration and directories if they exist
 install(
-  DIRECTORY config launch
+  DIRECTORY config
   DESTINATION share/${PROJECT_NAME}
   OPTIONAL
 )

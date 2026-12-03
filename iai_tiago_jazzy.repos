@@ -1,68 +1,13 @@
 repositories:
 
-  iai_tiago_description:
-    type: git
-    url: https://github.com/code-iai/iai_tiago_description.git
-    version: ros2-main
-    dest: iai_tiago_description
-
   ros2_robotiq_gripper:
     type: git
     url: https://github.com/PickNikRobotics/ros2_robotiq_gripper.git
     version: main
     dest: ros2_robotiq_gripper
 
-  launch_pal:
-    type: git
-    url: https://github.com/pal-robotics/launch_pal.git
-    version: master
-    dest: launch_pal
-
-  pal_urdf_utils:
-    type: git
-    url: https://github.com/pal-robotics/pal_urdf_utils.git
-    version: humble-devel
-    dest: pal_urdf_utils
-
-  pmb2_robot:
-    type: git
-    url: https://github.com/pal-robotics/pmb2_robot.git
-    version: humble-devel
-    dest: pmb2_robot
-
-  tiago_robot:
-    type: git
-    url: https://github.com/pal-robotics/tiago_robot.git
-    version: humble-devel
-    dest: tiago_robot
-
-  tiago_dual_robot:
-    type: git
-    url: https://github.com/pal-robotics/tiago_dual_robot.git
-    version: humble-devel
-    dest: tiago_dual_robot
-
-  pal_hey5:
-    type: git
-    url: https://github.com/pal-robotics/pal_hey5.git
-    version: humble-devel
-    dest: pal_hey5
-
-  pal_robotiq_gripper:
-    type: git
-    url: https://github.com/pal-robotics/pal_robotiq_gripper.git
-    version: humble-devel
-    dest: pal_robotiq_gripper
-
-  launch_param_builder:
-    type: git
-    url: https://github.com/PickNikRobotics/launch_param_builder.git
-    version: main
-    dest: launch_param_builder
-
   serial:
     type: git
-    url: https://github.com/tylerjw/serial.git
+    url: https://github.com/PickNikRobotics/serial.git
     version: ros2
     dest: serial
-
